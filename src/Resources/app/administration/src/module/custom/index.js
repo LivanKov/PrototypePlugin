@@ -14,7 +14,6 @@ Shopware.Module.register('mrpix-inspirationPrototype', {
 
     routes: {
         'store.list': {
-        'store.list': {
             components: {
               default: 'swag-basic-example'
             },
