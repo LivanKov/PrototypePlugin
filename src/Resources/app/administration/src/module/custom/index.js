@@ -1,3 +1,5 @@
+import './page/swag-basic-example'
+
 import deDE from './snippet/de-DE';
 import enGB from './snippet/en-GB';
 
@@ -11,9 +13,12 @@ Shopware.Module.register('mrpix-inspirationPrototype', {
 
 
     routes: {
-        index: {
-            component:"comp",
-            path:"index"
+        'store.list': {
+        'store.list': {
+            components: {
+              default: 'swag-basic-example'
+            },
+            path:'store'
         },
     },
 
@@ -23,10 +28,10 @@ Shopware.Module.register('mrpix-inspirationPrototype', {
     },
 
     navigation: [{
-        id: 'mrpixgastronomy',
+        id: 'mrpix-inspirationPrototype',
         label: 'MyPluginExample.text1',
         color: '#c8d402',
-        path: 'myplugin.index',
+        path: 'mrpix.inspirationPrototype.store.list',
         icon: 'default-building-home',
         parent: 'sw-extension',
         position: 100
