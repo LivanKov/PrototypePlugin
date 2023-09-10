@@ -1,7 +1,24 @@
 {% block swag_basic_example_page %}
     <sw-page class="swag-example-list">
+        <template slot="smart-bar-actions">
+            {% block myplugin_store_list_page_button_create %}
+                <sw-button :routerLink="{ name: '/newlink' }" variant="primary">
+                    {{ $tc('MyPluginExample.buttonSave') }}
+                </sw-button>
+                <sw-button :routerLink="{ name: '/newlink' }" variant="primary">
+                    {{ $tc('MyPluginExample.buttonCancel') }}
+                </sw-button>
+            {% endblock %}
+        </template>
         <template slot="content">
-            <h2>Hello world!</h2>
+            {% block myplugin_store_list_page_input_fields %}
+            <sw-number-field numberType="float" :step="null" :min="null" :max="null" :value="null" :digits="2" :fillDigits="false" :allowEmpty="false" :label="$tc('MyPluginExample.inputfields.id')">
+                Lorem ipsum dolor sit amet
+            </sw-number-field>
+            <sw-number-field numberType="float" :step="null" :min="null" :max="null" :value="null" :digits="2" :fillDigits="false" :allowEmpty="false" :label="$tc('MyPluginExample.inputfields.string')">
+                Lorem ipsum dolor sit amet
+            </sw-number-field>
+            {% endblock %}
         </template>
     </sw-page>
 {% endblock %}

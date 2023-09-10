@@ -1,6 +1,12 @@
 {
   "MyPluginExample": {
     "text1":"Add a relationship",
-    "text2": "placeholder2"
+    "text2": "placeholder2",
+    "buttonSave": "Save",
+    "buttonCancel": "Cancel",
+    "inputfields": {
+      "id": "Id",
+      "string": "String"
+    }
   }
 }

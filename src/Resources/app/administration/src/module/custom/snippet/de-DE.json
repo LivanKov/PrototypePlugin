@@ -1,6 +1,12 @@
 {
   "MyPluginExample": {
     "text1":"Beziehung hinzufügen",
-    "text2": "platzhalter2"
+    "text2": "platzhalter2",
+    "buttonSave": "Speichern",
+    "buttomCancel": "Abbrechen",
+    "inputfields": {
+      "id": "Id",
+      "string": "String"
+    }
   }
 }
