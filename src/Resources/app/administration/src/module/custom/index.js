@@ -1,4 +1,4 @@
-import './page/swag-basic-example'
+import './page/swag-basic-example-details'
 
 import deDE from './snippet/de-DE';
 import enGB from './snippet/en-GB';
@@ -15,7 +15,7 @@ Shopware.Module.register('mrpix-inspirationPrototype', {
     routes: {
         'store.list': {
             components: {
-              default: 'swag-basic-example'
+              default: 'swag-basic-example-details'
             },
             path:'store'
         },

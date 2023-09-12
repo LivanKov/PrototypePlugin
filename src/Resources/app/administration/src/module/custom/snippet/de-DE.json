@@ -7,6 +7,10 @@
     "inputfields": {
       "id": "Id",
       "string": "String"
+    },
+    "notification": {
+      "success": "Success",
+      "failure": "Failure"
     }
   }
 }

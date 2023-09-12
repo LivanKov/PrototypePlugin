@@ -9,7 +9,7 @@ use Shopware\Core\Framework\DataAbstractionLayer\Field\StringField;
 class CategoryProductMapDefinition extends EntityDefinition
 {
 
-    public const ENTITY_NAME = 'mrpix_inspiration_plugin';
+    public const ENTITY_NAME = 'mpx_inspiration_data';
 
     public function getEntityName(): string
     {
@@ -19,7 +19,7 @@ class CategoryProductMapDefinition extends EntityDefinition
     protected function defineFields(): FieldCollection
     {
         return new FieldCollection([
-            (new IdField('id','id')),
+            (new IntField('my_var','myVar')),
             (new StringField('setting','setting'))
 
         ]);

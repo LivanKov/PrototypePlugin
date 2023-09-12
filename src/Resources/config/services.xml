@@ -15,7 +15,7 @@
 
         <!-- Entities -->
         <service id="MyPlugin\Entity\CategoryProductMapDefinition">
-            <tag name="shopware.entity.definition" entity="mrpix_inspiration_plugin" />
+            <tag name="shopware.entity.definition" entity="mpx_inspiration_data"/>
         </service>
 
         <!--Subscribers-->

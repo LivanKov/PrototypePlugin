@@ -11,15 +11,15 @@ use Shopware\Core\System\Tag\TagCollection;
 class CategoryProductMapEntity extends Entity
 {
 
-    protected ?int $id;
-    protected ?string $category;
+    protected ?int $myVar;
+    protected ?string $setting;
 
     /**
      * @return int|null
      */
-    public function getId(): ?int
+    public function getMyVar(): ?int
     {
-        return $this->id;
+        return $this->myVar;
     }
 
     /**
@@ -31,11 +31,11 @@ class CategoryProductMapEntity extends Entity
     }
 
     /**
-     * @param int|null $id
+     * @param int|null $myVar
      */
-    public function setId(?int $id): void
+    public function setMyVar(?int $myVar): void
     {
-        $this->id = $id;
+        $this->myVar = $myVar;
     }
 
     /**

@@ -1,0 +1,24 @@
+{% block swag_basic_example_details_page %}
+    <sw-page class="swag-example-list">
+        <template slot="smart-bar-actions">
+            {% block myplugin_store_list_page_button_create %}
+                <sw-button variant="primary" @click="onSave">
+                    {{ $tc('MyPluginExample.buttonSave') }}
+                </sw-button>
+                <sw-button variant="primary" @click="onSave">
+                    {{ $tc('MyPluginExample.buttonCancel') }}
+                </sw-button>
+            {% endblock %}
+        </template>
+        <template slot="content">
+            <sw-card-view>
+                <sw-card >
+                    <sw-number-field numberType = "int" :label="$tc('MyPluginExample.inputfields.id')">
+                    </sw-number-field>
+                    <sw-text-field  :label="$tc('MyPluginExample.inputfields.string')">
+                    </sw-text-field>
+                </sw-card>
+            </sw-card-view>
+        </template>
+    </sw-page>
+{% endblock %}
