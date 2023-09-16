@@ -6,44 +6,34 @@ use Shopware\Core\Framework\DataAbstractionLayer\Entity;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityCollection;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityIdTrait;
 use Shopware\Core\System\Tag\TagCollection;
+use Shopware\Core\Framework\DataAbstractionLayer\EntityCustomFieldsTrait;
+
 
 
 class CategoryProductMapEntity extends Entity
 {
-
-    protected ?int $id;
+    use EntityIdTrait;
     protected ?string $category;
 
     /**
      * @return int|null
      */
-    public function getId(): ?int
-    {
-        return $this->id;
-    }
+
 
     /**
      * @return string|null
      */
-    public function getSetting(): ?string
+    public function getCategory(): ?string
     {
-        return $this->setting;
-    }
-
-    /**
-     * @param int|null $id
-     */
-    public function setId(?int $id): void
-    {
-        $this->id = $id;
+        return $this->category;
     }
 
     /**
      * @param string|null $setting
      */
-    public function setSetting(?string $setting): void
+    public function setCategory(?string $category): void
     {
-        $this->setting = $setting;
+        $this->category = $category;
     }
 
 

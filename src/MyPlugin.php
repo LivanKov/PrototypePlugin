@@ -8,6 +8,8 @@ use Shopware\Core\Framework\Plugin\Context\InstallContext;
 use Shopware\Core\Framework\Plugin\Context\UninstallContext;
 use Shopware\Core\Framework\Plugin\Exception\PluginNotActivatedException;
 use Doctrine\DBAL\Connection;
+use Shopware\Core\Framework\Uuid\Uuid;
+use Shopware\Core\System\CustomField\CustomFieldTypes;
 
 
 class MyPlugin extends Plugin
@@ -16,6 +18,7 @@ class MyPlugin extends Plugin
     public function install(InstallContext $installContext):void
     {
         parent::install($installContext);
+
 
     }
 

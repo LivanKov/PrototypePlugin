@@ -6,7 +6,7 @@
       <paths name="localhost">
         <serverdata>
           <mappings>
-            <mapping deploy="/var/www/html/custom/plugins/MyPlugin" local="$PROJECT_DIR$" web="/" />
+            <mapping deploy="/custom/plugins/MyPlugin" local="$PROJECT_DIR$" web="/" />
           </mappings>
         </serverdata>
       </paths>
