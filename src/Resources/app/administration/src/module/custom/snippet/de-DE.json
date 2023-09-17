@@ -1,12 +1,26 @@
 {
   "MyPluginExample": {
-    "text1":"Beziehung hinzufügen",
+    "text1":"Farbfilter",
     "text2": "platzhalter2",
     "buttonSave": "Speichern",
     "buttomCancel": "Abbrechen",
     "inputfields": {
       "id": "Id",
-      "string": "String"
+      "string": "Kategorie",
+      "color": "Farbe",
+      "products": "Produkte"
+    },
+    "variables": {
+      "product": "Produkt",
+      "color": "Farbe"
+    },
+    "alert": {
+      "failure": "Fehler",
+      "success": "Erfolg"
+    },
+    "buttonheaders": {
+      "save": "Speichern",
+      "cancel": "Abbrechen"
     }
   }
 }

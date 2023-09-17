@@ -7,34 +7,54 @@ use Shopware\Core\Framework\DataAbstractionLayer\EntityCollection;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityIdTrait;
 use Shopware\Core\System\Tag\TagCollection;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityCustomFieldsTrait;
-
+use Shopware\Core\Content\Product\ProductCollection;
 
 
 class CategoryProductMapEntity extends Entity
 {
     use EntityIdTrait;
-    protected ?string $category;
 
-    /**
-     * @return int|null
-     */
+    protected ?string $color;
 
+    //protected ?ProductCollection $products;
 
     /**
      * @return string|null
      */
-    public function getCategory(): ?string
+    public function getColor(): ?string
     {
-        return $this->category;
+        return $this->color;
     }
 
     /**
-     * @param string|null $setting
+     * @param string|null $color
      */
-    public function setCategory(?string $category): void
+    public function setColor(?string $color): void
     {
-        $this->category = $category;
+        $this->color = $color;
     }
+
+    /**
+     * @return ProductCollection|null
+     */
+    /*
+    public function getProducts(): ?ProductCollection
+    {
+        return $this->products;
+    }
+
+    /**
+     * @param ProductCollection|null $products
+     */
+
+    /*
+    public function setProducts(?ProductCollection $products): void
+    {
+        $this->products = $products;
+    }
+    */
+
+
 
 
 }

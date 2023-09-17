@@ -1,24 +1,39 @@
-import './page/swag-basic-example'
+import './page/color-product-match-detail';
+import './page/color-product-match-list';
+import './page/color-product-match-create';
 
 import deDE from './snippet/de-DE';
 import enGB from './snippet/en-GB';
 
 const { Module } = Shopware;
 
-Shopware.Module.register('mrpix-inspirationPrototype', {
+//change routing name later
+Shopware.Module.register('prototype-color', {
     type: 'plugin',
-    name: 'mpXInspPrototype',
+    name: 'MyPlugin',
     title: 'MyPluginExample.text1',
     description: 'MyPluginExample.text2',
 
 
     routes: {
-        'store.list': {
-            components: {
-              default: 'swag-basic-example'
-            },
-            path:'store'
+        list: {
+            component: 'color-product-match-list',
+            path: 'list'
         },
+        detail: {
+            component: 'color-product-match-detail',
+            path: 'detail/:id',
+            meta: {
+                parentPath: 'prototype.color.list'
+            }
+        },
+        create: {
+            component: 'color-product-match-create',
+            path: 'create',
+            meta: {
+                parentPath: 'prototype.color.list'
+            }
+        }
     },
 
     snippets: {
@@ -27,12 +42,11 @@ Shopware.Module.register('mrpix-inspirationPrototype', {
     },
 
     navigation: [{
-        id: 'mrpix-inspirationPrototype',
+        id: 'prototype-color',
+        path: 'prototype.color.list',
+        parent: 'sw-marketing',
         label: 'MyPluginExample.text1',
-        color: '#c8d402',
-        path: 'mrpix.inspirationPrototype.store.list',
-        icon: 'default-building-home',
-        parent: 'sw-extension',
+        icon: 'default-shopping-paper-bag-product',
         position: 100
     }]
 });

@@ -1,0 +1,24 @@
+{% block color_product_match_list %}
+    <sw-page class="color_product_match_list">
+        {% block olor_product_match_list_smart_bar_actions %}
+            <template slot="smart-bar-actions">
+                <sw-button :routerLink="{ name: 'prototype.color.create' }" variant="primary">
+                    {{ $tc('MyPluginExample.text2') }}
+                </sw-button>
+            </template>
+        {% endblock %}
+
+        <template slot="content">
+            {% block color_product_match_list_content %}
+                <sw-entity-listing
+                        v-if="matches"
+                        :items="matches"
+                        :repository="repository"
+                        :showSelection="false"
+                        :columns="columns"
+                        detailRoute="prototype.list.detail">
+                </sw-entity-listing>
+            {% endblock %}
+        </template>
+    </sw-page>
+{% endblock %}

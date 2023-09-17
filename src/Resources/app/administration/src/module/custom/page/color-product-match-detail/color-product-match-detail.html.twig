@@ -1,0 +1,32 @@
+{% block color_product_match_detail %}
+    <sw-page class="color-product-match-detail">
+        <template slot="smart-bar-actions">
+            <sw-button :routerLink="{ name: 'prototype.color.detail' }">
+                {{ $tc('MyPluginExample.buttonheaders.cancel') }}
+            </sw-button>
+
+            <sw-button-process
+                    variant="primary"
+                    @click="onClickSave">
+                {{ $tc('MyPluginExample.buttonheaders.save') }}
+            </sw-button-process>
+        </template>
+
+        <template slot="content">
+            <sw-card-view>
+                <sw-card v-if="match">
+                    <sw-colorpicker
+                            :label="$t('MyPluginExample.inputfields.color')"
+                            v-model="match.color"
+                            colorOutput="auto"
+                            :alpha="true"
+                            :disabled="false"
+                            :colorLabels="true"
+                            zIndex="100"/>
+                    <sw-entity-many-to-many-select
+                            :label="$t('MyPluginExample.inputfields.products')"/>
+                </sw-card>
+            </sw-card-view>
+        </template>
+    </sw-page>
+{% endblock %}

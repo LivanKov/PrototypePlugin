@@ -17,7 +17,10 @@ class Migration1693919239 extends MigrationStep
         $query = <<<SQL
 CREATE TABLE IF NOT EXISTS `mpx_inspiration_data` (
     `id` BINARY(16) NOT NULL,
-    `category` VARCHAR(255) NOT NULL,
+    `color` VARCHAR(255) NOT NULL,
+    `created_at` DATETIME(3) NOT NULL,
+    `updated_at` DATETIME(3) NULL,
+    
     PRIMARY KEY (`id`)
 )
     ENGINE = InnoDB

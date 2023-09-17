@@ -1,12 +1,26 @@
 {
   "MyPluginExample": {
-    "text1":"Add a relationship",
+    "text1":"Color filters",
     "text2": "placeholder2",
     "buttonSave": "Save",
     "buttonCancel": "Cancel",
     "inputfields": {
       "id": "Id",
-      "string": "String"
+      "string": "Category",
+      "color": "Color",
+      "products": "Products"
+    },
+    "variables": {
+      "product": "Product",
+      "color": "Color"
+    },
+    "alert": {
+      "failure": "failure",
+      "success": "Success"
+    },
+    "buttonheaders": {
+      "save": "Save",
+      "cancel": "Cancel"
     }
   }
 }
