@@ -1,16 +1,18 @@
 <?php
 
-namespace MyPlugin\Entity;
+namespace MyPlugin\Entity\Color;
 
+use MyPlugin\Entity\ColorProduct\ColorProductDefinition;
+use Shopware\Core\Content\Product\ProductDefinition;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityDefinition;
-use Shopware\Core\Framework\DataAbstractionLayer\FieldCollection;
-use Shopware\Core\Framework\DataAbstractionLayer\Field\IdField;
-use Shopware\Core\Framework\DataAbstractionLayer\Field\StringField;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\Flag\PrimaryKey;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\Flag\Required;
-use Shopware\Core\Content\Product\ProductDefinition;
+use Shopware\Core\Framework\DataAbstractionLayer\Field\IdField;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\ManyToManyAssociationField;
-class CategoryProductMapDefinition extends EntityDefinition
+use Shopware\Core\Framework\DataAbstractionLayer\Field\StringField;
+use Shopware\Core\Framework\DataAbstractionLayer\FieldCollection;
+
+class ColorDefinition extends EntityDefinition
 {
 
     public const ENTITY_NAME = 'mpx_inspiration_data';
@@ -25,19 +27,18 @@ class CategoryProductMapDefinition extends EntityDefinition
         return new FieldCollection([
             (new IdField('id', 'id'))->addFlags(new Required(), new PrimaryKey()),
             (new StringField('color','color')),
-
-
+            new ManyToManyAssociationField('products', ProductDefinition::class, ColorProductDefinition::class, 'color', 'product_id'),
         ]);
     }
 
     public function getEntityClass() : string
     {
-        return CategoryProductMapEntity::class;
+        return ColorEntity::class;
     }
 
     public function getCollectionClass():string
     {
-        return CategoryProductMapCollection::class;
+        return ColorCollection::class;
     }
 
 

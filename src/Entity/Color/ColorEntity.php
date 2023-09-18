@@ -1,20 +1,23 @@
 <?php
 
-namespace MyPlugin\Entity;
+namespace MyPlugin\Entity\Color;
 
+use Shopware\Core\Content\Product\ProductCollection;
 use Shopware\Core\Framework\DataAbstractionLayer\Entity;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityCollection;
+use Shopware\Core\Framework\DataAbstractionLayer\EntityCustomFieldsTrait;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityIdTrait;
 use Shopware\Core\System\Tag\TagCollection;
-use Shopware\Core\Framework\DataAbstractionLayer\EntityCustomFieldsTrait;
-use Shopware\Core\Content\Product\ProductCollection;
 
 
-class CategoryProductMapEntity extends Entity
+
+class ColorEntity extends Entity
 {
     use EntityIdTrait;
 
     protected ?string $color;
+
+    protected ProductCollection $products;
 
     //protected ?ProductCollection $products;
 
@@ -35,25 +38,21 @@ class CategoryProductMapEntity extends Entity
     }
 
     /**
-     * @return ProductCollection|null
+     * @return ProductCollection
      */
-    /*
-    public function getProducts(): ?ProductCollection
+    public function getProducts(): ProductCollection
     {
         return $this->products;
     }
 
-    /**
-     * @param ProductCollection|null $products
-     */
 
-    /*
-    public function setProducts(?ProductCollection $products): void
+    /**
+     * @param ProductCollection $products
+     */
+    public function setProducts(ProductCollection $products): void
     {
         $this->products = $products;
     }
-    */
-
 
 
 

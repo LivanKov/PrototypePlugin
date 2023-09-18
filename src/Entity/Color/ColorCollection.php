@@ -1,14 +1,15 @@
 <?php
 
-namespace MyPlugin\Entity;
+namespace MyPlugin\Entity\Color;
 
 use Shopware\Core\Framework\DataAbstractionLayer\EntityCollection;
-class CategoryProductMapCollection extends EntityCollection
+
+class ColorCollection extends EntityCollection
 {
 
     public function getExpectedClass() : string
     {
-        return CategoryProductMapEntity::class;
+        return ColorEntity::class;
     }
 
 }

@@ -24,7 +24,9 @@
                             :colorLabels="true"
                             zIndex="100"/>
                     <sw-entity-many-to-many-select
-                            :label="$t('MyPluginExample.inputfields.products')"/>
+                            :label="$t('MyPluginExample.inputfields.products')"
+                            :localMode="bundle.isNew()"
+                            v-model="match.products"/>
                 </sw-card>
             </sw-card-view>
         </template>

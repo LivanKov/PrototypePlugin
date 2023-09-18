@@ -14,8 +14,16 @@
 
 
         <!-- Entities -->
-        <service id="MyPlugin\Entity\CategoryProductMapDefinition">
-            <tag name="shopware.entity.definition" entity="mrpix_inspiration_plugin" />
+        <service id="MyPlugin\Entity\Color\ColorDefinition">
+            <tag name="shopware.entity.definition" entity="mpx_inspiration_data" />
+        </service>
+
+        <service id="MyPlugin\Entity\ColorProduct\ColorProductDefinition">
+            <tag name="shopware.entity.definition" entity="color_product"/>
+        </service>
+
+        <service id="MyPlugin\Entity\Product\ProductExtension">
+            <tag name="shopware.entity.extension"/>
         </service>
 
         <!--Subscribers-->
