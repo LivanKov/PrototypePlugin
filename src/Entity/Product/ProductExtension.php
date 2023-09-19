@@ -3,6 +3,7 @@
 namespace MyPlugin\Entity\Product;
 
 use MyPlugin\Entity\Color\ColorDefinition;
+use MyPlugin\Entity\ColorProduct\ColorProductDefinition;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityExtension;
 use Shopware\Core\Content\Product\ProductDefinition;
 use Shopware\Core\Framework\DataAbstractionLayer\FieldCollection;
@@ -14,6 +15,15 @@ class ProductExtension extends EntityExtension
 
     public function extendFields(FieldCollection $collection):void
     {
+        $collection->add(
+            (new ManyToManyAssociationField(
+                'color',
+                ColorDefinition::class,
+                ColorProductDefinition::class,
+                'product_id',
+                'color'
+            ))->addFlags(new Inherited())
+        );
     }
 
 

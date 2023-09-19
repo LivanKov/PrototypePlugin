@@ -19,7 +19,7 @@ class ColorEntity extends Entity
 
     protected ProductCollection $products;
 
-    //protected ?ProductCollection $products;
+
 
     /**
      * @return string|null

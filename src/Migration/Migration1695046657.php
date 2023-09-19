@@ -16,12 +16,12 @@ class Migration1695046657 extends MigrationStep
     {
         $query = <<<SQL
  CREATE TABLE IF NOT EXISTS `mpx_color_product_data` (
-              `color` BINARY(16) NOT NULL,
+              `color` VARCHAR(255) NOT NULL,
               `product_id` BINARY(16) NOT NULL,
               `created_at` DATETIME(3) NOT NULL,
-              PRIMARY KEY (`color`, `product_id`),
-              CONSTRAINT `fk.color` FOREIGN KEY (`color`)
-                REFERENCES `mpx_inspiration_data` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+              PRIMARY KEY (`product_id`),
+              CONSTRAINT `fk.product_id` FOREIGN KEY (`product_id`)
+                REFERENCES `product` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 SQL;
         $connection->executeStatement($query);

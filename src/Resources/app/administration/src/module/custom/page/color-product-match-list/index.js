@@ -26,19 +26,18 @@ Component.register('color-product-match-list', {
     computed: {
         columns() {
             return [{
-                property: 'name',
-                dataIndex: 'name',
+                property: 'productId',
+                dataIndex: 'productId',
                 label: this.$tc('MyPluginExample.variables.product'),
                 routerLink: 'prototype.color.detail',
                 inlineEdit: 'string',
-                allowResize: true,
                 primary: true
             }, {
-                property: 'discount',
-                dataIndex: 'discount',
+                property: 'color',
+                dataIndex: 'color',
                 label: this.$tc('MyPluginExample.variables.color'),
-                inlineEdit: 'number',
-                allowResize: true
+                inlineEdit: 'string',
+                allowResize: false
             }];
         }
     },
