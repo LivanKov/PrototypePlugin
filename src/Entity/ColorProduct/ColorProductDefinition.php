@@ -11,6 +11,7 @@ use Shopware\Core\Framework\DataAbstractionLayer\Field\ManyToOneAssociationField
 use Shopware\Core\Framework\DataAbstractionLayer\Field\ReferenceVersionField;
 use Shopware\Core\Framework\DataAbstractionLayer\FieldCollection;
 use Shopware\Core\Framework\DataAbstractionLayer\MappingEntityDefinition;
+use Shopware\Core\Framework\DataAbstractionLayer\Field\CreatedAtField;
 
 
 class ColorProductDefinition extends MappingEntityDefinition
@@ -26,9 +27,12 @@ class ColorProductDefinition extends MappingEntityDefinition
     protected function defineFields(): FieldCollection
     {
         return new FieldCollection([
-            (new FkField('color', 'color', ColorDefinition::class))->addFlags(new PrimaryKey(), new Required()),
+            (new FkField('color_id', 'colorId', ColorDefinition::class))->addFlags(new PrimaryKey(), new Required()),
             (new FkField('product_id', 'productId', ProductDefinition::class))->addFlags(new PrimaryKey(), new Required()),
-            (new ReferenceVersionField(ProductDefinition::class))->addFlags(new PrimaryKey(), new Required())
+            (new ReferenceVersionField(ProductDefinition::class))->addFlags(new PrimaryKey(), new Required()),
+            new ManyToOneAssociationField('color', 'color_id', ColorDefinition::class),
+            new ManyToOneAssociationField('product', 'product_id', ProductDefinition::class),
+            new CreatedAtField(),
         ]);
     }
 

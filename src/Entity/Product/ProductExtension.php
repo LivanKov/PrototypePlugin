@@ -22,7 +22,7 @@ class ProductExtension extends EntityExtension
                 ColorDefinition::class,
                 ColorProductDefinition::class,
                 'product_id',
-                'color'
+                'color_id'
             ))->addFlags(new Inherited())
         );
     }

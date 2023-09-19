@@ -3,6 +3,7 @@
 namespace MyPlugin\Entity\Color;
 
 use MyPlugin\Entity\ColorProduct\ColorProductDefinition;
+use MyPlugin\Entity\Translation\ColorTranslationDefinition;
 use Shopware\Core\Content\Product\ProductDefinition;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityDefinition;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\Flag\PrimaryKey;
@@ -11,6 +12,8 @@ use Shopware\Core\Framework\DataAbstractionLayer\Field\IdField;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\ManyToManyAssociationField;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\StringField;
 use Shopware\Core\Framework\DataAbstractionLayer\FieldCollection;
+use Shopware\Core\Framework\DataAbstractionLayer\Field\TranslatedField;
+use Shopware\Core\Framework\DataAbstractionLayer\Field\TranslationsAssociationField;
 
 class ColorDefinition extends EntityDefinition
 {
@@ -26,13 +29,13 @@ class ColorDefinition extends EntityDefinition
     {
         return new FieldCollection([
             (new IdField('id', 'id'))->addFlags(new Required(), new PrimaryKey()),
-            (new StringField('color','color')),
-            (new TranslatedField('name'))->addFlags(new ApiAware(), new Required()),
-            (new TranslationsAssociationField(
-                ExampleTranslationDefinition::class,
+            (new StringField('color','color'))->addFlags(new Required()),
+            new TranslatedField('name'),
+            new TranslationsAssociationField(
+                ColorTranslationDefinition::class,
                 'color_id'
-            ))->addFlags(new ApiAware(), new Required()),
-            new ManyToManyAssociationField('products', ProductDefinition::class, ColorProductDefinition::class, 'color', 'product_id')
+            ),
+            new ManyToManyAssociationField('products', ProductDefinition::class, ColorProductDefinition::class, 'color_id', 'product_id')
         ]);
     }
 

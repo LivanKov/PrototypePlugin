@@ -1,8 +1,9 @@
 <?php
 
 namespace MyPlugin\Entity\Translation;
+use MyPlugin\Entity\Color\ColorEntity;
 use Shopware\Core\Framework\DataAbstractionLayer\TranslationEntity;
-use Swag\BasicExample\Core\Content\Example\ExampleEntity;
+
 
 class ColorTranslationEntity extends TranslationEntity
 {
@@ -10,7 +11,7 @@ class ColorTranslationEntity extends TranslationEntity
 
     protected ?string $name;
 
-    protected ExampleEntity $example;
+    protected ColorEntity $example;
 
     public function getExampleId(): string
     {
@@ -32,12 +33,12 @@ class ColorTranslationEntity extends TranslationEntity
         $this->name = $name;
     }
 
-    public function getExample(): ExampleEntity
+    public function getExample(): ColorEntity
     {
         return $this->example;
     }
 
-    public function setExample(ExampleEntity $example): void
+    public function setExample(ColorEntity $example): void
     {
         $this->example = $example;
     }

@@ -5,13 +5,13 @@ namespace MyPlugin\Entity\Translation;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityCollection;
 
 /**
- * @method void                          add(ExampleTranslationEntity $entity)
- * @method void                          set(string $key, ExampleTranslationEntity $entity)
- * @method ExampleTranslationEntity[]    getIterator()
- * @method ExampleTranslationEntity[]    getElements()
- * @method ExampleTranslationEntity|null get(string $key)
- * @method ExampleTranslationEntity|null first()
- * @method ExampleTranslationEntity|null last()
+ * @method void                          add(ColorTranslationEntity $entity)
+ * @method void                          set(string $key, ColorTranslationEntity $entity)
+ * @method ColorTranslationEntity[]    getIterator()
+ * @method ColorTranslationEntity[]    getElements()
+ * @method ColorTranslationEntity|null get(string $key)
+ * @method ColorTranslationEntity|null first()
+ * @method ColorTranslationEntity|null last()
  */
 class ColorTranslationCollection extends EntityCollection
 {

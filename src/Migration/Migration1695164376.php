@@ -5,11 +5,11 @@ namespace MyPlugin\Migration;
 use Doctrine\DBAL\Connection;
 use Shopware\Core\Framework\Migration\MigrationStep;
 
-class Migration1695041652 extends MigrationStep
+class Migration1695164376 extends MigrationStep
 {
     public function getCreationTimestamp(): int
     {
-        return 1695041652;
+        return 1695164376;
     }
 
     public function update(Connection $connection): void

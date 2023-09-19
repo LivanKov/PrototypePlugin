@@ -33,4 +33,9 @@ class ColorTranslationDefinition extends EntityTranslationDefinition
     {
         return ColorTranslationEntity::class;
     }
+
+    public function getCollectionClass(): string
+    {
+        return ColorTranslationCollection::class;
+    }
 }
