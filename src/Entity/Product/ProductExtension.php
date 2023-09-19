@@ -9,6 +9,7 @@ use Shopware\Core\Content\Product\ProductDefinition;
 use Shopware\Core\Framework\DataAbstractionLayer\FieldCollection;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\ManyToManyAssociationField;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\OneToOneAssociationField;
+use Shopware\Core\Framework\DataAbstractionLayer\Field\Flag\Inherited;
 class ProductExtension extends EntityExtension
 {
 
@@ -17,7 +18,7 @@ class ProductExtension extends EntityExtension
     {
         $collection->add(
             (new ManyToManyAssociationField(
-                'color',
+                'colors',
                 ColorDefinition::class,
                 ColorProductDefinition::class,
                 'product_id',

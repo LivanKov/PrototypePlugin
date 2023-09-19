@@ -19,12 +19,17 @@
         </service>
 
         <service id="MyPlugin\Entity\ColorProduct\ColorProductDefinition">
-            <tag name="shopware.entity.definition" entity="color_product"/>
+            <tag name="shopware.entity.definition" entity="mpx_color_product_data"/>
         </service>
 
         <service id="MyPlugin\Entity\Product\ProductExtension">
             <tag name="shopware.entity.extension"/>
         </service>
+
+        <service id="MyPlugin\Entity\Translation\ColorTranslationDefinition">
+            <tag name="shopware.entity.definition" entity="mpx_inspiration_translation" />
+        </service>
+
 
         <!--Subscribers-->
         <service id = "MyPlugin\Subscriber\CustomSubscriber">

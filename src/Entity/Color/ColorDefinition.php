@@ -27,7 +27,12 @@ class ColorDefinition extends EntityDefinition
         return new FieldCollection([
             (new IdField('id', 'id'))->addFlags(new Required(), new PrimaryKey()),
             (new StringField('color','color')),
-            new ManyToManyAssociationField('products', ProductDefinition::class, ColorProductDefinition::class, 'color', 'product_id'),
+            (new TranslatedField('name'))->addFlags(new ApiAware(), new Required()),
+            (new TranslationsAssociationField(
+                ExampleTranslationDefinition::class,
+                'color_id'
+            ))->addFlags(new ApiAware(), new Required()),
+            new ManyToManyAssociationField('products', ProductDefinition::class, ColorProductDefinition::class, 'color', 'product_id')
         ]);
     }
 
