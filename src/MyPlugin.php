@@ -32,6 +32,7 @@ class MyPlugin extends Plugin
         }
 
         $connection = $this->container->get(Connection::class);
+        $connection->executeUpdate('DROP TABLE IF EXISTS `mpx_color_product_data`');
         $connection->executeUpdate('DROP TABLE IF EXISTS `mpx_inspiration_data`');
 
     }

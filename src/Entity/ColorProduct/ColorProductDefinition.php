@@ -16,10 +16,14 @@ use Shopware\Core\Framework\DataAbstractionLayer\MappingEntityDefinition;
 
 class ColorProductDefinition extends MappingEntityDefinition
 {
+    public const ENTITY_NAME = 'mpx_color_product_data';
+
     public function getEntityName(): string
     {
-        return 'color_product';
+        return self::ENTITY_NAME;
     }
+
+
 
     protected function defineFields(): FieldCollection
     {
